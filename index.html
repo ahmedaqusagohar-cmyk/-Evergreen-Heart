@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Evergreen Heart</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(135deg, #a1ffce, #faffd1);
+}
+
+.game {
+    width: 340px;
+    padding: 20px;
+    border-radius: 20px;
+    background: rgba(255,255,255,0.4);
+    text-align: center;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+}
+
+.plant {
+    font-size: 70px;
+    margin: 10px 0;
+}
+
+.bubble {
+    background: white;
+    padding: 10px;
+    border-radius: 10px;
+    margin-bottom: 10px;
+    min-height: 40px;
+}
+
+.bar {
+    height: 10px;
+    background: #ddd;
+    border-radius: 10px;
+    margin: 5px 0 15px;
+    overflow: hidden;
+}
+
+.fill {
+    height: 100%;
+    width: 100%;
+    background: #4caf50;
+    transition: 0.3s;
+}
+
+button {
+    margin: 5px;
+    padding: 8px 12px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    background: #333;
+    color: white;
+}
+
+.gameover {
+    display: none;
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.8);
+    color: white;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+}
+</style>
+</head>
+
+<body>
+
+<div class="game">
+    <h2>🌿 Evergreen Heart</h2>
+
+    <div class="plant" id="plant">🌱</div>
+
+    <div class="bubble" id="bubble">Take care of me...</div>
+
+    💧 Water
+    <div class="bar"><div class="fill" id="waterBar"></div></div>
+
+    ☀️ Sun
+    <div class="bar"><div class="fill" id="sunBar"></div></div>
+
+    🌱 Food
+    <div class="bar"><div class="fill" id="foodBar"></div></div>
+
+    <button onclick="addWater()">Water</button>
+    <button onclick="addSun()">Sun</button>
+    <button onclick="addFood()">Feed</button>
+</div>
+
+<div class="gameover" id="gameover">
+    <h1>💀 Game Over</h1>
+</div>
+
+<script>
+let water = 100;
+let sun = 100;
+let food = 100;
+
+function update() {
+    document.getElementById("waterBar").style.width = water + "%";
+    document.getElementById("sunBar").style.width = sun + "%";
+    document.getElementById("foodBar").style.width = food + "%";
+
+    const bubble = document.getElementById("bubble");
+    const plant = document.getElementById("plant");
+
+    if (water <= 0 || sun <= 0 || food <= 0) {
+        document.getElementById("gameover").style.display = "flex";
+        clearInterval(loop);
+        return;
+    }
+
+    if (water > 70 && sun > 70 && food > 70) {
+        bubble.innerText = "It’s not like I needed it... but thanks.";
+        plant.innerText = "🌸";
+    } else if (water < 40) {
+        bubble.innerText = "I'm thirsty...";
+        plant.innerText = "🥀";
+    } else if (sun < 40) {
+        bubble.innerText = "Too dark...";
+        plant.innerText = "🌑";
+    } else {
+        bubble.innerText = "I’m okay...";
+        plant.innerText = "🌿";
+    }
+}
+
+function addWater() {
+    water = Math.min(100, water + 20);
+    update();
+}
+
+function addSun() {
+    sun = Math.min(100, sun + 20);
+    update();
+}
+
+function addFood() {
+    food = Math.min(100, food + 20);
+    update();
+}
+
+function decay() {
+    water -= 2;
+    sun -= 1.5;
+    food -= 1.2;
+    update();
+}
+
+let loop = setInterval(decay, 2000);
+
+update();
+</script>
+
+</body>
+</html>
